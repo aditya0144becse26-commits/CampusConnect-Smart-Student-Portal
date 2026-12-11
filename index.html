@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Student Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar portal-nav">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="overview.html"><i class="bi bi-mortarboard-fill me-2"></i>Student Portal</a>
+      <a class="nav-link text-white" href="overview.html">Website overview</a>
+    </div>
+  </nav>
+
+  <main class="hero flex-grow-1 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-semibold">Welcome to your student portal</h1>
+          <p class="lead text-secondary">Check attendance, results, timetable and notices in one place.</p>
+          <a href="overview.html" class="btn btn-outline-primary">See what's inside</a>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <div class="card login-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="login-badge"><i class="bi bi-person-fill"></i></div>
+              <h2 class="h4 text-center mb-4">Student login</h2>
+              <form action="dashboard.html" method="get">
+                <div class="mb-3">
+                  <label for="roll" class="form-label">Roll number</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="roll" name="roll" placeholder="Enter roll number" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="pass" class="form-label">Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" id="pass" name="pass" placeholder="Enter password" required>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between mb-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="remember">
+                    <label class="form-check-label small" for="remember">Remember me</label>
+                  </div>
+                  <a href="contact.html" class="small">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer mt-auto py-3">
+    <div class="container d-flex flex-wrap justify-content-between small">
+      <span>&copy; 2026 Student Portal. All rights reserved.</span>
+      <span><a href="contact.html">Contact</a> &nbsp;|&nbsp; <a href="overview.html">Help</a> &nbsp;|&nbsp; <a href="#">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

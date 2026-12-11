@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Student Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand portal-nav">
+    <div class="container flex-wrap">
+      <a class="navbar-brand fw-semibold" href="overview.html"><i class="bi bi-mortarboard-fill me-2"></i>Student Portal</a>
+      <ul class="navbar-nav flex-wrap ms-auto">
+        <li class="nav-item"><a class="nav-link" href="overview.html">Overview</a></li>
+        <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="attendance.html">Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
+        <li class="nav-item"><a class="nav-link" href="timetable.html">Timetable</a></li>
+        <li class="nav-item"><a class="nav-link" href="notices.html">Notices</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-box-arrow-right me-1"></i>Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Welcome back, Student</h1>
+        <p class="text-secondary mb-0">Here is a summary of your semester.</p>
+      </div>
+      <a href="notices.html" class="btn btn-outline-primary mt-2 mt-sm-0"><i class="bi bi-bell me-1"></i>View notices</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-primary h-100"><div class="card-body d-flex align-items-center gap-3">
+          <i class="bi bi-calendar-check stat-icon"></i>
+          <div><div class="small stat-label">Attendance</div><div class="fs-3 fw-semibold">87%</div></div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-success h-100"><div class="card-body d-flex align-items-center gap-3">
+          <i class="bi bi-trophy stat-icon"></i>
+          <div><div class="small stat-label">CGPA</div><div class="fs-3 fw-semibold">8.4</div></div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-info h-100"><div class="card-body d-flex align-items-center gap-3">
+          <i class="bi bi-book stat-icon"></i>
+          <div><div class="small stat-label">Courses</div><div class="fs-3 fw-semibold">6</div></div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card stat-warning h-100"><div class="card-body d-flex align-items-center gap-3">
+          <i class="bi bi-bell stat-icon"></i>
+          <div><div class="small stat-label">New notices</div><div class="fs-3 fw-semibold">3</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card h-100"><div class="card-body">
+          <h2 class="h5 mb-3">Subject attendance</h2>
+          <p class="small mb-1">Mathematics <span class="float-end">92%</span></p>
+          <div class="progress mb-3" style="height: 8px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 92%"></div></div>
+          <p class="small mb-1">Physics <span class="float-end">85%</span></p>
+          <div class="progress mb-3" style="height: 8px;"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 85%"></div></div>
+          <p class="small mb-1">Computer Science <span class="float-end">90%</span></p>
+          <div class="progress mb-3" style="height: 8px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 90%"></div></div>
+          <p class="small mb-1">English <span class="float-end">72%</span></p>
+          <div class="progress" style="height: 8px;"><div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width: 72%"></div></div>
+        </div></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card h-100"><div class="card-body">
+          <h2 class="h5 mb-3">Latest notices <span class="spinner-grow spinner-grow-sm text-danger ms-1" role="status"><span class="visually-hidden">New</span></span></h2>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0">Mid-term exams start on 15 December.</li>
+            <li class="list-group-item px-0">Library will close early on Friday.</li>
+            <li class="list-group-item px-0">Last date for fee payment is 20 December.</li>
+          </ul>
+          <a href="notices.html" class="small">See all notices</a>
+        </div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer mt-auto py-3">
+    <div class="container d-flex flex-wrap justify-content-between small">
+      <span>&copy; 2026 Student Portal. All rights reserved.</span>
+      <span><a href="contact.html">Contact</a> &nbsp;|&nbsp; <a href="overview.html">Help</a> &nbsp;|&nbsp; <a href="#">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,219 @@
+/* Student Portal - custom styles on top of Bootstrap 5.3 */
+:root {
+  --portal-navy: #0b2a5b;        /* deep navy: navbar, hero, footer, table headers */
+  --portal-blue: #1f4fa3;        /* brand blue: links, icons */
+  --portal-blue-dark: #0b2a5b;
+  --portal-tint: #eaf1fb;        /* light blue tint */
+  --portal-accent: #d9480f;      /* orange accent: main buttons */
+  --portal-accent-dark: #b83a0a;
+}
+
+body { background-color: #eef2f9; }
+
+/* ---------- Animations ---------- */
+@keyframes riseIn   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes dropIn   { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes floatY   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+@keyframes bob      { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 70% { transform: translateY(2px); } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(217, 72, 15, 0.5); } 100% { box-shadow: 0 0 0 16px rgba(217, 72, 15, 0); } }
+
+/* ---------- Navbar ---------- */
+.portal-nav {
+  background: linear-gradient(90deg, var(--portal-blue-dark), var(--portal-blue));
+  animation: dropIn 0.6s ease both;
+  box-shadow: 0 2px 10px rgba(23, 58, 120, 0.25);
+}
+.portal-nav .navbar-brand,
+.portal-nav .nav-link { color: #fff; }
+.portal-nav .nav-link {
+  opacity: 0.85;
+  padding: 0.5rem 0.75rem;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+.portal-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem; right: 0.75rem; bottom: 2px;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.portal-nav .nav-link:hover,
+.portal-nav .nav-link.active { opacity: 1; }
+.portal-nav .nav-link:hover::after,
+.portal-nav .nav-link.active::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0b2a5b, #1f4fa3, #0b2a5b);
+  background-size: 200% 200%;
+  animation: gradientShift 14s ease infinite;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  animation: floatY 7s ease-in-out infinite;
+}
+.hero::before { width: 260px; height: 260px; top: -70px; right: 8%; }
+.hero::after  { width: 160px; height: 160px; bottom: -50px; left: 6%; animation-delay: 1.5s; }
+.hero > .container { position: relative; z-index: 1; }
+
+main h1, .hero h1, .hero .lead, .hero .btn { animation: riseIn 0.7s ease both; }
+.hero .lead { animation-delay: 0.15s; }
+.hero .btn  { animation-delay: 0.3s; }
+
+/* ---------- Buttons ---------- */
+.btn { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31, 79, 163, 0.25); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  --bs-btn-bg: var(--portal-accent);
+  --bs-btn-border-color: var(--portal-accent);
+  --bs-btn-hover-bg: var(--portal-accent-dark);
+  --bs-btn-hover-border-color: var(--portal-accent-dark);
+  --bs-btn-active-bg: var(--portal-accent-dark);
+  --bs-btn-active-border-color: var(--portal-accent-dark);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--portal-blue);
+  --bs-btn-border-color: var(--portal-blue);
+  --bs-btn-hover-bg: var(--portal-blue);
+  --bs-btn-hover-border-color: var(--portal-blue);
+  --bs-btn-active-bg: var(--portal-blue);
+}
+a { color: var(--portal-blue); }
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid #c3cfe6;
+  border-radius: 14px;
+  animation: riseIn 0.6s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(31, 79, 163, 0.14);
+  border-color: var(--portal-blue);
+}
+.login-card { max-width: 420px; margin-inline: auto; animation-delay: 0.2s; }
+
+/* staggered entrance: cards in a row appear one after another */
+.row > :nth-child(2) .card { animation-delay: 0.10s; }
+.row > :nth-child(3) .card { animation-delay: 0.20s; }
+.row > :nth-child(4) .card { animation-delay: 0.30s; }
+main > .card:nth-of-type(2) { animation-delay: 0.08s; }
+main > .card:nth-of-type(3) { animation-delay: 0.16s; }
+main > .card:nth-of-type(4) { animation-delay: 0.24s; }
+
+/* login icon with a pulsing ring */
+.login-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--portal-accent);
+  color: #fff;
+  font-size: 1.8rem;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* feature icons */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  --c: var(--portal-blue);
+  background: color-mix(in srgb, var(--c) 15%, white);
+  font-size: 2rem;
+  color: var(--c);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.feature-card:hover .feature-icon {
+  background: var(--c);
+  color: #fff;
+  animation: bob 0.7s ease;
+}
+.stat-icon { font-size: 2rem; transition: transform 0.25s ease; }
+.stat-card:hover .stat-icon { transform: scale(1.2) rotate(-6deg); }
+
+/* ---------- Tables, lists, forms ---------- */
+.table > :not(caption) > * > * { padding: 0.75rem; }
+.table tbody tr { transition: background-color 0.2s ease; }
+.list-group-item { transition: padding-left 0.2s ease, background-color 0.2s ease; }
+.list-group-item:hover { padding-left: 0.6rem !important; background-color: var(--portal-tint); }
+.form-control, .form-select { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--portal-blue);
+  box-shadow: 0 0 0 0.25rem rgba(31, 79, 163, 0.2);
+}
+
+/* ---------- Footer ---------- */
+.portal-footer { background-color: var(--portal-navy); color: #c7d7f5; animation: fadeIn 1s ease both; }
+.portal-footer a { color: #fff; }
+
+/* ---------- Extra colour contrast ---------- */
+main h1 { color: var(--portal-navy); }
+
+/* dark hero with light text */
+.hero h1 { color: #fff; }
+.hero .lead.text-secondary { color: #dbe7ff !important; }
+.hero .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-color: var(--portal-navy);
+  --bs-btn-hover-border-color: #fff;
+}
+
+/* nav: orange underline on the current page */
+.portal-nav .nav-link::after { background: #ffa94d; }
+
+/* each feature card gets its own colour */
+.row > :nth-child(1) .feature-icon { --c: #1f4fa3; }
+.row > :nth-child(2) .feature-icon { --c: #d9480f; }
+.row > :nth-child(3) .feature-icon { --c: #2b8a3e; }
+.row > :nth-child(4) .feature-icon { --c: #7048e8; }
+
+/* solid coloured stat cards on the dashboard */
+.stat-card { color: #fff; border: 0; }
+.stat-label { opacity: 0.9; }
+.stat-primary { background: #1f4fa3; }
+.stat-success { background: #2b8a3e; }
+.stat-info    { background: #0b7285; }
+.stat-warning { background: #f59f00; color: #2b2100; }
+
+/* dark table headers and blue progress bars */
+.table-dark {
+  --bs-table-bg: var(--portal-navy);
+  --bs-table-color: #fff;
+  --bs-table-border-color: var(--portal-blue);
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: #e3ebf8; }
+.progress { --bs-progress-bg: #cfd9ee; --bs-progress-bar-bg: #1f4fa3; }
+
+/* results summary card */
+.gpa-card { background: var(--portal-navy); color: #fff; border: 0; }
+.gpa-card .text-secondary { color: #c7d7f5 !important; }
+.gpa-card hr { border-color: #fff; opacity: 0.4; }
+
+/* ---------- Respect people who turn animation off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

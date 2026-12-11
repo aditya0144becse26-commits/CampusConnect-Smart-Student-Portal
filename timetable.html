@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable | Student Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand portal-nav">
+    <div class="container flex-wrap">
+      <a class="navbar-brand fw-semibold" href="overview.html"><i class="bi bi-mortarboard-fill me-2"></i>Student Portal</a>
+      <ul class="navbar-nav flex-wrap ms-auto">
+        <li class="nav-item"><a class="nav-link" href="overview.html">Overview</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="attendance.html">Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
+        <li class="nav-item"><a class="nav-link active" href="timetable.html">Timetable</a></li>
+        <li class="nav-item"><a class="nav-link" href="notices.html">Notices</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-box-arrow-right me-1"></i>Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="h3 mb-1">Timetable</h1>
+    <p class="text-secondary mb-4">Weekly class schedule for Semester 3.</p>
+    <div class="card"><div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-dark">
+            <tr><th>Day</th><th>9:00 - 10:00</th><th>10:00 - 11:00</th><th>11:00 - 12:00</th><th>12:00 - 1:00</th><th>1:00 - 2:00</th><th>2:00 - 3:00</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">Monday</th><td>Mathematics</td><td>Physics</td><td>Computer Science</td><td class="table-secondary text-center">Lunch</td><td>English</td><td>Lab</td></tr>
+          <tr><th scope="row">Tuesday</th><td>Chemistry</td><td>Mathematics</td><td>Electronics</td><td class="table-secondary text-center">Lunch</td><td>Physics</td><td>Library</td></tr>
+          <tr><th scope="row">Wednesday</th><td>Computer Science</td><td>English</td><td>Mathematics</td><td class="table-secondary text-center">Lunch</td><td>Chemistry</td><td>Sports</td></tr>
+          <tr><th scope="row">Thursday</th><td>Physics</td><td>Electronics</td><td>English</td><td class="table-secondary text-center">Lunch</td><td>Computer Science</td><td>Lab</td></tr>
+          <tr><th scope="row">Friday</th><td>Mathematics</td><td>Chemistry</td><td>Physics</td><td class="table-secondary text-center">Lunch</td><td>Electronics</td><td>Mentoring</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </main>
+
+  <footer class="portal-footer mt-auto py-3">
+    <div class="container d-flex flex-wrap justify-content-between small">
+      <span>&copy; 2026 Student Portal. All rights reserved.</span>
+      <span><a href="contact.html">Contact</a> &nbsp;|&nbsp; <a href="overview.html">Help</a> &nbsp;|&nbsp; <a href="#">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
